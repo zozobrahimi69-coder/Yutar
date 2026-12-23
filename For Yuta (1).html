@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Yuta</title>
+<meta name="claude:search" content="A small birthday surprise page for Yuta. Open the surprise, tap three candle flames on a cake, then read a birthday letter and receive an illustrated bouquet. Deep purple and lavender with serif type.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0512;--plum:#2a0d47;--violet:#6f35b8;--lav:#cdb4f6;--cream:#fbf6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 15%,#4a1c78,var(--plum) 40%,var(--ink) 85%) fixed,var(--ink);color:var(--cream);font:500 1.25rem/1.65 'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+.screen{display:none;min-height:100vh;min-height:100svh;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.2rem;position:relative;z-index:1;outline:none;transition:opacity .7s,transform .7s}
+.screen.on{display:flex;animation:in 1.2s ease both}
+.screen.out{opacity:0;transform:translateY(-20px)}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+.script{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--lav);line-height:1.15}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stars{position:fixed;inset:0;pointer-events:none}
+.stars i{position:absolute;color:var(--lav);font-style:normal;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.arch{border:1px solid #cdb4f688;outline:1px solid #cdb4f633;outline-offset:10px;border-radius:999px 999px 14px 14px;padding:5.5rem 1.6rem 2.8rem;max-width:460px;width:min(100%,460px);box-shadow:inset 0 0 80px #6f35b855}
+.moon{width:54px;height:54px;border-radius:50%;margin:0 auto 1.2rem;box-shadow:-13px 9px 0 -2px var(--lav);transform:translateX(9px) rotate(-8deg)}
+h1{font-size:clamp(3.6rem,17vw,5.6rem)}
+.intro{font-style:italic;margin:1rem auto 2.2rem;max-width:21em}
+.btn{font:600 1rem 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;color:var(--ink);background:var(--lav);border:0;border-radius:99px;padding:1.05rem 1.7rem;cursor:pointer;box-shadow:0 0 30px #cdb4f677;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+</style>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<section class="screen on" id="intro">
+  <div class="arch">
+    <div class="moon" aria-hidden="true"></div>
+    <h1 class="script">Dear Yuta,</h1>
+    <p class="intro">Some people make ordinary days feel a little more special. Today, this little corner of the world is yours.</p>
+    <button class="btn" id="start">YOUR LITTLE SURPRISE</button>
+  </div>
+</section>
+
+<style>
+h2{font-size:clamp(2.2rem,8vw,3.4rem);font-style:italic;font-weight:500;line-height:1.2}
+.cake{position:relative;width:290px;height:310px;margin:2rem auto 1.4rem}
+.cake div{position:absolute;left:50%;transform:translateX(-50%)}
+.plate{bottom:14px;width:290px;height:30px;border-radius:50%;background:linear-gradient(#f3eaff,#9e7ccf);box-shadow:0 18px 40px #000a}
+.tier{border-radius:18px 18px 24px 24px;box-shadow:inset -18px -8px 24px #0003}
+.low{bottom:30px;width:250px;height:88px;background:linear-gradient(#8f55d6,#5b279c)}
+.high{bottom:112px;width:180px;height:76px;background:linear-gradient(#d9c4fb,#ac87e6)}
+.tier::before{content:"";position:absolute;inset:0 0 auto;height:34px;background:radial-gradient(circle at 15px 14px,var(--cream) 15px,transparent 16px) 0 0/30px 34px repeat-x,linear-gradient(var(--cream) 16px,transparent 16px);border-radius:18px 18px 0 0}
+.tier::after{content:"";position:absolute;left:12px;right:12px;bottom:18px;height:10px;background:radial-gradient(circle,var(--cream) 4px,transparent 5px) 0 0/24px 10px}
+.candles{position:absolute;bottom:182px;left:0;right:0;display:flex;justify-content:center}
+.candle{width:56px;height:118px;background:none;border:0;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.stick{position:absolute;bottom:0;left:22px;width:12px;height:62px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 7px,#e8a9cf 7px 14px)}
+.stick::before{content:"";position:absolute;top:-7px;left:5px;width:2px;height:8px;background:#444}
+.flame{position:absolute;bottom:68px;left:18px;width:20px;height:34px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff,#ffe08f 45%,#ff8b45);box-shadow:0 0 28px 10px #ffb96688;transform-origin:bottom;animation:fl .7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.88,1.1) rotate(4deg)}}
+.smoke{position:absolute;bottom:70px;left:26px;width:5px;height:24px;border-radius:5px;background:#fff;filter:blur(4px);opacity:0}
+.out-c .flame{animation:off .45s forwards}
+@keyframes off{to{opacity:0;transform:scale(.1) translateY(-20px)}}
+.out-c .smoke{animation:sm 1.6s ease-out}
+@keyframes sm{15%{opacity:.8}to{opacity:0;transform:translate(10px,-46px) scaleX(3)}}
+.hint{max-width:19em;color:var(--lav)}
+</style>
+<section class="screen" id="cakeScreen" tabindex="-1">
+  <h2>Make a wish, birthday girl.</h2>
+  <div class="cake">
+    <div class="plate"></div><div class="tier low"></div><div class="tier high"></div>
+    <span class="candles">
+      <button class="candle" aria-label="Blow out candle 1"><span class="flame"></span><span class="smoke"></span><span class="stick"></span></button>
+      <button class="candle" aria-label="Blow out candle 2"><span class="flame"></span><span class="smoke"></span><span class="stick"></span></button>
+      <button class="candle" aria-label="Blow out candle 3"><span class="flame"></span><span class="smoke"></span><span class="stick"></span></button>
+    </span>
+  </div>
+  <p class="hint" aria-live="polite">Tap each little flame to blow out your candles.</p>
+</section>
+
+<style>
+.note{width:min(100%,620px);text-align:left;color:#2c1541;background:linear-gradient(160deg,#fffaff,#efe3fb);border-radius:6px;padding:2.6rem clamp(1.4rem,6vw,3.2rem);box-shadow:0 30px 70px #000a,inset 0 0 0 7px #fff8,inset 0 0 0 8px #9e7ccf88;font-style:italic;font-size:1.35rem;transform:rotate(-.5deg)}
+.note p{margin-bottom:1.15rem}
+.note .script{font-size:2.8rem;color:#5b279c;font-style:normal}
+.sign{margin:0!important;text-align:right}
+.sign span{display:block}
+.gift{width:min(100%,420px);margin-top:2.5rem;visibility:hidden}
+.gift svg{width:100%;height:auto;overflow:visible}
+.gift.show{visibility:visible;animation:bloomIn 2.4s ease both}
+@keyframes bloomIn{from{opacity:0;transform:translateY(50px) scale(.85)}}
+.gift .f{transform-box:fill-box;transform-origin:center;opacity:0}
+.gift.show .f{animation:pop 1.4s cubic-bezier(.2,.8,.3,1.3) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.cap{font-style:italic;font-size:1.45rem;color:var(--lav);margin-top:.6rem}
+</style>
+<section class="screen" id="letterScreen" tabindex="-1">
+  <article class="note">
+    <p class="script">To my dear Yuta,</p>
+    <p>I don't think you realize how special you are to me. Out of all the people I've crossed paths with, you are genuinely one of the best people I've had the privilege of knowing.</p>
+    <p>There is something so wonderfully different about you. Your thoughts, your little obsessions, your unexpected opinions, and even your strangest beliefs — I wouldn't change any of it. I love that you are unapologetically yourself.</p>
+    <p>I hope you never feel the need to become someone easier to understand just to fit in. Keep loving what you love, discovering strange little things, and being exactly who you are.</p>
+    <p>I wish you a life filled with beautiful surprises, unforgettable memories, opportunities that take you further than you imagined, and people who appreciate every little part of you.</p>
+    <p>And if there's one thing I want you to remember, it's this: you are appreciated more than you know, and I'm genuinely glad our paths crossed.</p>
+    <p>Happy birthday, Yuta. ♡</p>
+    <p class="sign">With love,<span class="script">Zahra</span></p>
+  </article>
+  <div class="gift" id="gift">
+    <svg id="bouquet" viewBox="0 0 400 470" role="img" aria-label="A bouquet of pink, lavender and white flowers"></svg>
+    <p class="cap">A little bouquet, because you deserve flowers.</p>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+$('stars').innerHTML = Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%100}%;font-size:${6+i%3*4}px;animation-delay:-${i%7*.6}s">✦</i>`).join('');
+
+function show(from,to){
+  from.classList.add('out');
+  setTimeout(()=>{from.classList.remove('on','out');to.classList.add('on');window.scrollTo(0,0);to.focus({preventScroll:true})},700);
+}
+$('start').onclick = e => { e.currentTarget.disabled = true; show($('intro'),$('cakeScreen')); };
+
+let left = 3;
+document.querySelectorAll('.candle').forEach(c => c.onclick = () => {
+  if (c.classList.contains('out-c')) return;
+  c.classList.add('out-c');
+  if (--left) return;
+  setTimeout(()=>{ show($('cakeScreen'),$('letterScreen')); setTimeout(giveFlowers,700); },1600);
+});
+
+// Bouquet waits 4 seconds after the letter, then blooms once it is on screen.
+function giveFlowers(){
+  setTimeout(()=>{
+    const g = $('gift');
+    g.style.minHeight = '300px';
+    new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){g.classList.add('show');o.disconnect()} },{threshold:.2}).observe(g);
+  },4000);
+}
+
+// Draw the bouquet
+const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(360/n*i)).join('');
+const petals=(n,rx,ry,d,fill,off=0)=>ring(n,a=>`<ellipse cx="0" cy="${-d}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="#7a4a8c" stroke-opacity=".25" transform="rotate(${a+off})"/>`);
+const rose=(c,d)=>`<circle r="33" fill="${c}"/>${petals(5,19,17,20,c)}${petals(5,14,13,11,d,36)}<circle r="14" fill="${c}"/><path d="M-9 2C-10-11 12-12 10 1C8 10-6 9-4 0C-2-5 5-4 4 1" fill="none" stroke="#8a3f72" stroke-width="2" opacity=".6"/>`;
+const daisy=(c,mid)=>`${petals(12,7,20,19,c)}${petals(8,6,13,11,c,22)}<circle r="9" fill="${mid}"/>`;
+const bloom=(c)=>`${petals(6,15,23,17,c)}<circle r="7" fill="#f6cf6a"/>`;
+const heads=[
+ [200,62,bloom('#c5a3f2'),.95],[125,92,daisy('#fff','#f4c55c'),1],[278,90,rose('#f4a9c8','#e77fae'),1],
+ [78,160,rose('#c9a8f4','#a87ee0'),.95],[194,135,rose('#ffd0e1','#f49ac0'),1.2],[325,165,daisy('#fff','#f4c55c'),.95],
+ [132,185,bloom('#fbf5ff'),1.05],[262,178,bloom('#f7b4d0'),1.05],[196,218,rose('#b996ee','#9366d0'),1.05],
+ [108,246,daisy('#ffc4da','#a8588c'),.8],[290,245,rose('#fff6fb','#ecd9ef'),.85]];
+const stems=heads.map(([x,y])=>`<path d="M${200+(x-200)*.1} 420Q${200+(x-200)*.15} ${(y+400)/2} ${x} ${y}" stroke="#4f8a5b" stroke-width="5" fill="none"/>`).join('');
+const leaves=[[62,215,-62],[340,222,62],[85,115,-38],[318,112,40],[160,55,-14],[250,48,18],[150,135,-30],[248,128,30],[175,265,-55],[232,268,55]]
+ .map(([x,y,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 40C-28 12-20-24 0-44C20-24 28 12 0 40Z" fill="${i%2?'#5f9e6b':'#46805a'}"/><path d="M0 36V-36" stroke="#a9d3a6" stroke-width="1.5"/></g>`).join('');
+const sprigs=[[60,105],[345,105],[232,32],[52,230],[350,245],[165,100],[235,95]]
+ .map(([x,y])=>[[0,0],[13,-9],[-10,-12],[5,14],[-15,6]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="5" fill="#fff" opacity=".92"/>`).join('')).join('');
+$('bouquet').innerHTML = `
+ <path d="M42 205L200 455L358 205Q290 280 200 250Q110 280 42 205Z" fill="#8c5ac8"/>
+ ${stems}${leaves}${sprigs}
+ ${heads.map(([x,y,art,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="f" style="animation-delay:${.5+i*.18}s">${art}</g></g>`).join('')}
+ <path d="M48 222Q120 300 215 285L200 455Z" fill="#d9c4fb"/>
+ <path d="M352 222Q285 305 175 292L200 455Z" fill="#c3a2f0" opacity=".96"/>
+ <path d="M48 222L200 455M352 222L200 455" stroke="#fff" stroke-opacity=".6" fill="none"/>
+ <g fill="#f2a7c8" stroke="#c96f9b" stroke-width="1.5">
+  <path d="M200 358C150 320 130 375 200 368C270 375 250 320 200 358Z"/>
+  <path d="M196 366L164 432L182 424L188 440L204 368ZM204 366L238 428L220 424L215 442L196 368Z"/>
+  <circle cx="200" cy="363" r="11"/></g>`;
+</script>
+</body>
+</html>
